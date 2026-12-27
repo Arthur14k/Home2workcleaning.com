@@ -1,5 +1,6 @@
 // lib/resend.ts
 import { Resend } from "resend"
+import { PAYMENT_DETAILS } from "./payment-details"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -157,7 +158,7 @@ export function createBookingConfirmationEmail(data: any) {
           
           <div style="background: white; padding: 15px; border-radius: 6px; margin: 15px 0;">
             <p style="margin: 0 0 10px 0; font-weight: 600; color: #1e40af;">Option 1: Pay with PayPal</p>
-            <a href="https://paypal.me/Home2WorkCleaning/${data.totalPrice}GBP" 
+            <a href="${PAYMENT_DETAILS.paypal}/${data.totalPrice}GBP" 
                style="display: inline-block; background: #2563eb; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600;">
               Pay £${data.totalPrice} with PayPal
             </a>
@@ -166,9 +167,9 @@ export function createBookingConfirmationEmail(data: any) {
           <div style="background: white; padding: 15px; border-radius: 6px;">
             <p style="margin: 0 0 10px 0; font-weight: 600; color: #1e40af;">Option 2: Bank Transfer</p>
             <table style="width: 100%; border-collapse: collapse;">
-              <tr><td style="padding: 4px 0; color: #6b7280;">Account Name:</td><td style="padding: 4px 0; font-weight: 600;">Home2Work Cleaning</td></tr>
-              <tr><td style="padding: 4px 0; color: #6b7280;">Sort Code:</td><td style="padding: 4px 0; font-weight: 600;">07-09-76</td></tr>
-              <tr><td style="padding: 4px 0; color: #6b7280;">Account Number:</td><td style="padding: 4px 0; font-weight: 600;">07775894</td></tr>
+              <tr><td style="padding: 4px 0; color: #6b7280;">Account Name:</td><td style="padding: 4px 0; font-weight: 600;">${PAYMENT_DETAILS.bank.accountName}</td></tr>
+              <tr><td style="padding: 4px 0; color: #6b7280;">Sort Code:</td><td style="padding: 4px 0; font-weight: 600;">${PAYMENT_DETAILS.bank.sortCode}</td></tr>
+              <tr><td style="padding: 4px 0; color: #6b7280;">Account Number:</td><td style="padding: 4px 0; font-weight: 600;">${PAYMENT_DETAILS.bank.accountNumber}</td></tr>
               <tr><td style="padding: 4px 0; color: #6b7280;">Amount:</td><td style="padding: 4px 0; font-weight: 600;">£${data.totalPrice}</td></tr>
               <tr><td style="padding: 4px 0; color: #6b7280;">Reference:</td><td style="padding: 4px 0; font-weight: 600; color: #2563eb;">${data.firstName} ${data.lastName}</td></tr>
             </table>

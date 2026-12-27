@@ -7,6 +7,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { PAYMENT_DETAILS } from "@/lib/payment-details"
 
 // Promo codes configuration
 const PROMO_CODES: { [key: string]: { discount: number; type: "fixed" | "percent"; description: string } } = {
@@ -53,16 +54,6 @@ const PRICING = {
     "Inside Cabinet": 5,
     "Interior Windows": 10,
     "Carpet Clean": 30,
-  },
-}
-
-// Payment details
-const PAYMENT_DETAILS = {
-  paypal: "https://paypal.me/Home2WorkCleaning",
-  bank: {
-    accountName: "Home2Work Cleaning",
-    sortCode: "07-09-76",
-    accountNumber: "07775894",
   },
 }
 
