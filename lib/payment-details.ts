@@ -4,7 +4,7 @@ export const PAYMENT_DETAILS = {
   paypal: "https://paypal.me/Home2WorkCleaning",
   bank: {
     accountName: "Home2Work Cleaning",
-    sortCode: "07-09-76",
-    accountNumber: "07775894",
+    sortCode: "04-00-06",
+    accountNumber: "69676176",
   },
 }
