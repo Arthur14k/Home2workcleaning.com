@@ -110,12 +110,22 @@ export async function POST(req: Request) {
       total_price,
       business_type,
       floors,
+      kitchens,
+      communal_areas,
     })
 
     if (error) {
-      console.error("Supabase insert error:", error)
+      console.error("[v0] Supabase insert error:", JSON.stringify(error, null, 2))
       return NextResponse.json(
-        { success: false, message: "Failed to save booking." },
+        {
+          success: false,
+          message: `Failed to save booking: ${error.message}`,
+          details: {
+            code: error.code,
+            hint: error.hint,
+            details: error.details,
+          },
+        },
         { status: 500 }
       )
     }
